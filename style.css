@@ -1,0 +1,165 @@
+:root {
+    --primary-color: #ff4d6d;
+    --secondary-color: #ff8fa3;
+    --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    margin-bottom: 4rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+    animation: fadeIn Down 1.5s ease-out;
+}
+
+.options-wrapper {
+    position: relative;
+    height: 200px; /* Space for buttons to move around in initially */
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* Button Base Styles */
+.btn {
+    padding: 1rem 3rem;
+    font-size: 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: absolute; /* Needed for movement */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    outline: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* Specific Button Positioning (Initial) */
+#btn-amine {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    z-index: 20;
+    left: 50%;
+    transform: translateX(-150%); /* Start slightly to the left */
+}
+
+#btn-ke {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: rgba(255, 255, 255, 0.8);
+    left: 50%;
+    transform: translateX(-50%); /* Center */
+}
+
+#btn-3 {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: rgba(255, 255, 255, 0.8);
+    left: 50%;
+    transform: translateX(50%); /* Start slightly to the right */
+}
+
+/* Hover Effects for generic states */
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 30px rgba(255, 77, 109, 0.4);
+}
+
+/* Success Banner */
+#success-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+#success-banner.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.banner-content h2 {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    color: #fff;
+    text-shadow: 0 0 20px #ff4d6d;
+    animation: scaleIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.signature {
+    display: block;
+    margin-top: 1rem;
+    font-size: 2.5rem;
+    font-family: var(--font-body);
+    font-weight: 300;
+    color: #ff8fa3;
+    font-style: italic;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Make sure buttons don't overlap initial positions awkwardly */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    .btn { padding: 0.8rem 2rem; font-size: 1.2rem; }
+    .banner-content h2 { font-size: 3rem; }
+}
